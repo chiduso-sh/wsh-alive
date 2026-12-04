@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WSH Alive
 
-## Getting Started
+A calm fitness and wellness journal with an AI guide built in. Articles on workouts, nutrition, lifestyle and mindfulness; a Gemini-powered assistant that finds articles, opens pages and signs visitors up for a double opt-in newsletter.
 
-First, run the development server:
+**Live:** https://wsh-alive.vercel.app
+
+## Features
+
+- **Journal:** Markdown articles in four categories, statically generated. Frontmatter is validated at build time, so a bad post fails the build with the file and field named instead of shipping a broken page.
+- **AI assistant:** a chat widget backed by Google Gemini through the Vercel AI SDK. It calls three server-side tools:
+  - `get_posts` lists articles (optionally by category) and shows them as cards
+  - `navigate_to` opens a page on the site
+  - `subscribe_user` starts a newsletter signup, but only after the visitor approves it in the chat
+- **Newsletter:** double opt-in through Resend. Signed, expiring confirmation links, a welcome email, and one-click unsubscribe (`List-Unsubscribe` headers). No database: the links themselves carry a signed token.
+- **Privacy and contact pages** that describe exactly what the site collects.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Vercel AI SDK v7 + `@ai-sdk/google` · Resend · gray-matter + `next-mdx-remote` · zod · deployed on Vercel
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.local.example .env.local   # then fill in the values
+npm run dev                         # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server. Uses `next dev --webpack`; keep it on webpack. |
+| `npm run build` | Production build. Run it before pushing: Vercel builds every push. |
+| `npm run start` | Serve the production build. |
+| `npm run lint` | ESLint. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All are server-only. Never prefix them with `NEXT_PUBLIC_`. Set the same ones in Vercel.
 
-## Learn More
+| Variable | Required | Purpose |
+|---|---|---|
+| `GOOGLE_GENERATIVE_AI_API_KEY` | for the assistant | Gemini API key from Google AI Studio |
+| `GEMINI_MODEL` | no | Model id; defaults to `gemini-flash-lite-latest` |
+| `RESEND_API_KEY` | for the newsletter | Resend API key |
+| `RESEND_FROM` | for real subscribers | Sender on a domain verified in Resend. Without it, mail comes from `onboarding@resend.dev`, which only delivers to your own Resend account |
+| `RESEND_SEGMENT_ID` | no | Resend segment that confirmed subscribers join |
+| `NEWSLETTER_SECRET` | for the newsletter | 32+ random characters; signs confirm and unsubscribe links |
+| `SITE_URL` | no | Origin for email links, the sitemap and robots.txt. Falls back to Vercel's production URL, then `http://localhost:3000` |
 
-To learn more about Next.js, take a look at the following resources:
+## Writing an article
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add `content/posts/<slug>.md`. The file name is the URL slug and must be lowercase words joined by hyphens.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```markdown
+---
+title: "The slow movement approach"
+excerpt: "One or two sentences for cards and search results."
+category: workouts        # workouts | nutrition | lifestyle | mindfulness
+date: "2026-04-22"
+readTime: "8 min read"
+coverImage: "/images/slow.jpg"   # optional
+---
 
-## Deploy on Vercel
+Article body in Markdown.
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The post appears on the journal, its category page, the home page, the sitemap and the assistant's results after the next build.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project layout
+
+```
+app/
+  page.tsx                 home: hero, category bar, featured posts, newsletter
+  blog/, blog/[slug]/      journal and article pages
+  [category]/              /workouts, /nutrition, /lifestyle, /mindfulness
+  about/ privacy/ contact/ subscribe/ unsubscribe/
+  api/chat/                assistant endpoint (streams Gemini replies)
+  api/subscribe/           newsletter signup, confirm
+  api/unsubscribe/         one-click unsubscribe
+  sitemap.ts robots.ts
+components/                Navbar, Footer, PostCard, CategoryBar, NewsletterForm, AssistantChat
+lib/
+  posts.ts                 reads and validates content/posts
+  categories.ts            the single list of categories and their styles
+  assistant/               system prompt, tool definitions, shared catalog
+  newsletter/              validation, signed tokens, Resend calls, email templates
+  rate-limit.ts            per-IP and per-address limits
+  site.ts                  canonical site origin
+content/posts/             the articles
+```
+
+## Security notes
+
+- API keys never reach the browser. The chat route validates every message against the tool schemas, caps size and length, and is rate limited per IP.
+- Signup is rate limited per IP and per address, has a honeypot field, and never adds anyone to the list until they click the emailed link.
+- Logs record failure reasons only, never names, email addresses or chat messages.
+
+## Known limitations
+
+- **Newsletter delivery:** without a verified domain in `RESEND_FROM`, Resend only delivers to the account owner's own address.
+- **Rate limiting** is in memory, so on Vercel each serverless instance counts separately. A shared store such as Upstash Redis would make it global.
+- **No automated tests or CI yet.**
+
+## Author
+
+Built by Arinze Chiduso David as a portfolio project.
