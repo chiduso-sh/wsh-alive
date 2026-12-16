@@ -31,11 +31,13 @@ function isValidSlug(slug: string) {
 }
 
 // Fails the build with the file name, rather than rendering a broken post.
-function readPost(file: string) {
+// `dir` defaults to the posts directory; tests pass a temp dir to exercise bad
+// frontmatter without adding fixtures to the real content folder.
+function readPost(file: string, dir = postsDir) {
   const slug = file.replace(/\.mdx?$/, "");
   if (!isValidSlug(slug)) throw new Error(`content/posts/${file}: file name must be lowercase words joined by hyphens`);
 
-  const { data, content } = matter(fs.readFileSync(path.join(postsDir, file), "utf-8"));
+  const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf-8"));
   const parsed = frontmatter.safeParse(data);
   if (!parsed.success) {
     const issues = parsed.error.issues.map(i => `${i.path.join(".") || "frontmatter"} ${i.message}`).join("; ");
@@ -44,17 +46,17 @@ function readPost(file: string) {
   return { meta: { slug, ...parsed.data } satisfies PostMeta, content };
 }
 
-export function getAllPosts(categoryFilter?: string): PostMeta[] {
+export function getAllPosts(categoryFilter?: string, dir = postsDir): PostMeta[] {
   return fs
-    .readdirSync(postsDir)
+    .readdirSync(dir)
     .filter(f => f.endsWith(".mdx") || f.endsWith(".md"))
-    .map(file => readPost(file).meta)
+    .map(file => readPost(file, dir).meta)
     .filter(p => !categoryFilter || p.category === categoryFilter)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
-export function getPostBySlug(slug: string) {
+export function getPostBySlug(slug: string, dir = postsDir) {
   if (!isValidSlug(slug)) return null;
-  const file = [".mdx", ".md"].map(ext => slug + ext).find(f => fs.existsSync(path.join(postsDir, f)));
-  return file ? readPost(file) : null;
+  const file = [".mdx", ".md"].map(ext => slug + ext).find(f => fs.existsSync(path.join(dir, f)));
+  return file ? readPost(file, dir) : null;
 }
