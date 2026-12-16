@@ -28,7 +28,7 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - **Assistant:** `app/api/chat/route.ts` streams from Gemini via Vercel AI SDK v7 (`ai`, `@ai-sdk/google`, `@ai-sdk/react`). Tools live in `lib/assistant/tools.ts`: `get_posts`, `navigate_to`, `subscribe_user` (needs the visitor's approval in the chat). The client is `components/AssistantChat.tsx`; history is kept in `sessionStorage` only.
 - **Newsletter:** `lib/newsletter/`. Double opt-in with stateless HMAC-signed tokens (`token.ts`, needs `NEWSLETTER_SECRET`), so there is no database. Contacts live in Resend. Routes: `/api/subscribe`, `/api/subscribe/confirm`, `/api/unsubscribe` (one-click, `List-Unsubscribe` headers).
 - **Site origin:** `lib/site.ts` `siteUrl()` (`SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then `http://localhost:3000`) is used by email links, the sitemap and robots.txt. Never derive it from the request's Host header.
-- **Rate limiting:** `lib/rate-limit.ts`, in memory, per IP and per email.
+- **Rate limiting:** `lib/rate-limit.ts`, async `rateLimit(key, limit, windowMs)`. Fixed windows in Upstash Redis (`UPSTASH_REDIS_REST_*` or Vercel's `KV_REST_API_*`), keys SHA-256 hashed so Redis never holds a raw IP or email. Falls back to per-instance memory when Redis isn't configured or errors; a Redis call over 1 s lets the request through.
 
 ## Gotchas
 - **Gemini:** the default model is `gemini-flash-lite-latest`. Flash took 6 to 10 s per step and hit the free-tier quota. `thinkingLevel: "minimal"` returns a 400. The free tier may use prompts for training, which `/privacy` discloses.
@@ -46,13 +46,14 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 
 ## Backlog
 1. Tests and CI.
-2. Replace the in-memory rate limiter with a shared store (Upstash Redis).
-3. A verified sending domain for Resend, so real subscribers get mail.
-4. Self-host the fonts with `next/font`, removing the Google Fonts request (then update `/privacy`).
-5. Remove the unused `lib/posts-client.ts` and, if nothing needs it, `app/api/posts`.
-6. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
-7. More posts, with cover images.
+2. A verified sending domain for Resend, so real subscribers get mail.
+3. Self-host the fonts with `next/font`, removing the Google Fonts request (then update `/privacy`).
+4. Remove the unused `lib/posts-client.ts` and, if nothing needs it, `app/api/posts`.
+5. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
+6. More posts, with cover images.
+7. `npm audit` flags `cross-spawn` (critical, via `@ai-sdk/react` → `@ai-sdk/mcp` and `eslint`); `npm audit fix` is available.
 
 ## Owner-side tasks (Claude can't do these)
+- Create the Upstash Redis database (Vercel Marketplace → Upstash, or upstash.com) and connect it to the project, so production rate limits are shared.
 - Revoke the old leaked EngageAI key and delete any `ENGAGEAI_*` or `NEXT_PUBLIC_ENGAGEAI_KEY` vars left in Vercel.
 - An is-a.dev subdomain has to be requested by the owner (is-a.dev rejects AI-generated requests).

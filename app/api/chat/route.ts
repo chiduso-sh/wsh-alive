@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
   const ip = clientIp(req);
   // Also protects the free-tier Gemini quota from a single visitor.
-  if (!rateLimit(`chat:ip:${ip}`, 20, 10 * 60_000)) {
+  if (!(await rateLimit(`chat:ip:${ip}`, 20, 10 * 60_000))) {
     return error("You're sending messages very quickly. Please wait a few minutes and try again.", 429);
   }
 

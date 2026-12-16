@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 // Update whenever what the site collects or who processes it changes.
-const LAST_UPDATED = "November 21, 2026";
+const LAST_UPDATED = "December 16, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -58,9 +58,10 @@ export default function PrivacyPage() {
 
         <h2>Preventing abuse</h2>
         <p>
-          To stop spam and protect the assistant&apos;s free quota, our server briefly keeps your IP address, and the email
-          address you submit to the newsletter, in memory to count attempts. These counters are never written to disk and
-          expire within an hour. Our error logs record what failed, never your name, email or messages.
+          To stop spam and protect the assistant&apos;s free quota, we count attempts per IP address, and per email address
+          submitted to the newsletter. The counters are kept in <strong>Upstash</strong> (a hosted database) or in server
+          memory, under a one-way hash of the address rather than the address itself, and expire within an hour. Our error
+          logs record what failed, never your name, email or messages.
         </p>
 
         <h2>What we never do</h2>
