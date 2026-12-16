@@ -48,27 +48,30 @@ export function clientIp(req: NextRequest) {
 // Returns true if the request is allowed. `key` names the scope and subject,
 // e.g. `chat:ip:${ip}`.
 export async function rateLimit(key: string, limit: number, windowMs: number): Promise<boolean> {
-  if (!redis) return memoryRateLimit(key, limit, windowMs);
+  // Every request is also counted in memory, so when Redis is slow or down the
+  // fallback sees all of this instance's traffic, not only the requests that
+  // happened to miss Redis. A request is blocked if either count says so.
+  const local = memoryRateLimit(key, limit, windowMs);
+  if (!redis) return local;
   try {
     const { success, reason } = await limiter(redis, limit, windowMs).limit(hashKey(key));
     // On timeout the library allows the request; keep limiting per instance instead.
-    if (reason === "timeout") return fallback("timeout", key, limit, windowMs);
-    return success;
+    if (reason === "timeout") return fallback("timeout", local);
+    return success && local;
   } catch (err) {
-    return fallback(err instanceof Error ? err.name : "error", key, limit, windowMs);
+    return fallback(err instanceof Error ? err.name : "error", local);
   }
 }
 
-// Redis down or slow: limit per instance rather than not at all. Logged once a
-// minute per instance so an outage doesn't flood the logs.
+// Logged once a minute per instance so an outage doesn't flood the logs.
 let lastFallbackLog = 0;
 
-function fallback(why: string, key: string, limit: number, windowMs: number) {
+function fallback(why: string, local: boolean) {
   if (Date.now() - lastFallbackLog > 60_000) {
     lastFallbackLog = Date.now();
     console.error(`[rate-limit] redis ${why}, using memory`);
   }
-  return memoryRateLimit(key, limit, windowMs);
+  return local;
 }
 
 const windows = new Map<string, { count: number; resetAt: number }>();
