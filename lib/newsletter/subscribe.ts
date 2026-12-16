@@ -13,7 +13,7 @@ export const PENDING_MESSAGE = "Almost there! Check your inbox and click the lin
 export type SubscriptionResult = { ok: true; message: string } | { ok: false; error: string; status: number };
 
 export async function requestSubscription(input: { name?: unknown; email?: unknown }, ip: string): Promise<SubscriptionResult> {
-  if (!rateLimit(`subscribe:ip:${ip}`, 5, 10 * 60_000)) {
+  if (!(await rateLimit(`subscribe:ip:${ip}`, 5, 10 * 60_000))) {
     return { ok: false, error: "Too many attempts. Please try again in a few minutes.", status: 429 };
   }
 
@@ -22,7 +22,7 @@ export async function requestSubscription(input: { name?: unknown; email?: unkno
 
   // Stops this being used to flood one inbox with confirmation emails.
   // Same response as success, so it doesn't reveal anything about the address.
-  if (!rateLimit(`subscribe:email:${subscriber.email}`, 3, 60 * 60_000)) return { ok: true, message: PENDING_MESSAGE };
+  if (!(await rateLimit(`subscribe:email:${subscriber.email}`, 3, 60 * 60_000))) return { ok: true, message: PENDING_MESSAGE };
 
   try {
     await sendConfirmation(subscriber.name, subscriber.email);
