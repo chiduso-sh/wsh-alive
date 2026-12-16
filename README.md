@@ -48,6 +48,7 @@ All are server-only. Never prefix them with `NEXT_PUBLIC_`. Set the same ones in
 | `RESEND_SEGMENT_ID` | no | Resend segment that confirmed subscribers join |
 | `NEWSLETTER_SECRET` | for the newsletter | 32+ random characters; signs confirm and unsubscribe links |
 | `SITE_URL` | no | Origin for email links, the sitemap and robots.txt. Falls back to Vercel's production URL, then `http://localhost:3000` |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | in production | Upstash Redis for rate limits shared across serverless instances. Vercel's Upstash integration sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` instead, which also work. Without them, limits are counted per instance in memory |
 
 ## Writing an article
 
@@ -86,7 +87,7 @@ lib/
   categories.ts            the single list of categories and their styles
   assistant/               system prompt, tool definitions, shared catalog
   newsletter/              validation, signed tokens, Resend calls, email templates
-  rate-limit.ts            per-IP and per-address limits
+  rate-limit.ts            per-IP and per-address limits (Upstash Redis, memory fallback)
   site.ts                  canonical site origin
 content/posts/             the articles
 ```
@@ -100,7 +101,6 @@ content/posts/             the articles
 ## Known limitations
 
 - **Newsletter delivery:** without a verified domain in `RESEND_FROM`, Resend only delivers to the account owner's own address.
-- **Rate limiting** is in memory, so on Vercel each serverless instance counts separately. A shared store such as Upstash Redis would make it global.
 - **No automated tests or CI yet.**
 
 ## Author
