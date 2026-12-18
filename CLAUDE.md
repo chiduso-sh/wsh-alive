@@ -45,13 +45,10 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - Validate untrusted input server-side and share validators with the client where possible (`lib/newsletter/validate.ts`).
 
 ## Backlog
-1. Tests and CI.
-2. A verified sending domain for Resend, so real subscribers get mail.
-3. Self-host the fonts with `next/font`, removing the Google Fonts request (then update `/privacy`).
-4. Remove the unused `lib/posts-client.ts` and, if nothing needs it, `app/api/posts`.
-5. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
-6. More posts, with cover images.
-7. `npm audit` flags `cross-spawn` (critical, via `@ai-sdk/react` → `@ai-sdk/mcp` and `eslint`); `npm audit fix` is available.
+1. A verified sending domain for Resend, so real subscribers get mail.
+2. Self-host the fonts with `next/font`, removing the Google Fonts request (then update `/privacy`).
+3. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
+4. More posts, with cover images.
 
 ## Owner-side tasks (Claude can't do these)
 - Create the Upstash Redis database (Vercel Marketplace → Upstash, or upstash.com) and connect it to the project, so production rate limits are shared.
