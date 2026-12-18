@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 // Update whenever what the site collects or who processes it changes.
-const LAST_UPDATED = "December 16, 2026";
+const LAST_UPDATED = "December 18, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -27,8 +27,8 @@ export default function PrivacyPage() {
         <h2>Reading the site</h2>
         <p>
           The site is hosted on <strong>Vercel</strong>, which keeps standard request logs (such as your IP address, browser
-          and the page requested) to run and secure its service. Our fonts are loaded from <strong>Google Fonts</strong>, so
-          your browser also sends Google your IP address and browser details when it fetches them.
+          and the page requested) to run and secure its service. Our fonts are self-hosted and served from this site, so
+          your browser makes no request to any third-party font service.
         </p>
 
         <h2>The newsletter</h2>

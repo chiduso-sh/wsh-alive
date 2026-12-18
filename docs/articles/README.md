@@ -9,3 +9,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0003 | [Rate limits that hold across serverless instances](0003-upstash-rate-limit.md) | [#14](https://github.com/chiduso-sh/wsh-alive/pull/14) |
 | 0004 | [A test suite and a CI gate](0004-tests-and-ci.md) | [#15](https://github.com/chiduso-sh/wsh-alive/pull/15) |
 | 0005 | [Remove the unused client-posts path](0005-remove-dead-code.md) | [#16](https://github.com/chiduso-sh/wsh-alive/pull/16) |
+| 0006 | [Self-host the fonts](0006-self-host-fonts.md) | [#17](https://github.com/chiduso-sh/wsh-alive/pull/17) |
