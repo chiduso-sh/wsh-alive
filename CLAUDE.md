@@ -34,7 +34,7 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - **Gemini:** the default model is `gemini-flash-lite-latest`. Flash took 6 to 10 s per step and hit the free-tier quota. `thinkingLevel: "minimal"` returns a 400. The free tier may use prompts for training, which `/privacy` discloses.
 - **Resend demo mode:** with no verified domain, mail comes from `onboarding@resend.dev` and only reaches the Resend account owner's address. A real subscribe test emails the owner.
 - **Logging:** log failure reasons only, never names, emails or chat content. The chat route's `logError` exists because the SDK's default logging prints the request body.
-- **CSS:** in `app/globals.css` the Google Fonts `@import` must come before `@import "tailwindcss"`. `.prose` styles are hand-written because `@tailwindcss/typography` broke the build.
+- **CSS:** fonts are self-hosted via `next/font/google` in `app/layout.tsx`, exposed as `--font-playfair` / `--font-jost` and referenced in `app/globals.css`; there is no Google Fonts `@import`. `.prose` styles are hand-written because `@tailwindcss/typography` broke the build.
 - **MDX:** `next-mdx-remote` must be v6 or later; v5 fails Vercel's security check.
 - **Env vars:** never print their values. All are server-only; never add `NEXT_PUBLIC_`.
 
@@ -46,9 +46,8 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 
 ## Backlog
 1. A verified sending domain for Resend, so real subscribers get mail.
-2. Self-host the fonts with `next/font`, removing the Google Fonts request (then update `/privacy`).
-3. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
-4. More posts, with cover images.
+2. The footer's Instagram link points to bare instagram.com; it needs the real profile URL.
+3. More posts, with cover images.
 
 ## Owner-side tasks (Claude can't do these)
 - Create the Upstash Redis database (Vercel Marketplace → Upstash, or upstash.com) and connect it to the project, so production rate limits are shared.

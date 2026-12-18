@@ -1,5 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap');
 @import "tailwindcss";
+
+/* Fonts are self-hosted via next/font (see app/layout.tsx), which exposes them
+   as --font-playfair and --font-jost. No runtime request to Google Fonts. */
 
 @theme {
   --color-sage: #6B7F5E;
@@ -11,19 +13,19 @@
   --color-bark: #3D2E1E;
   --color-mist: #D4DDD0;
   --color-warm-white: #FDFAF5;
-  --font-serif: 'Playfair Display', serif;
-  --font-sans: 'Jost', sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', serif;
+  --font-sans: var(--font-jost), 'Jost', sans-serif;
 }
 
 body {
   background-color: #FDFAF5;
-  font-family: 'Jost', sans-serif;
+  font-family: var(--font-jost), 'Jost', sans-serif;
   color: #3D2E1E;
 }
 
 /* Prose styles for blog posts (replaces @tailwindcss/typography) */
 .prose h1, .prose h2, .prose h3, .prose h4 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), 'Playfair Display', serif;
   font-weight: 400;
   color: #3D2E1E;
   margin-top: 2rem;
