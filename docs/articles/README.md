@@ -12,3 +12,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0006 | [Self-host the fonts](0006-self-host-fonts.md) | [#17](https://github.com/chiduso-sh/wsh-alive/pull/17) |
 | 0007 | [A root plan.md for the timeline](0007-plan-md.md) | [#18](https://github.com/chiduso-sh/wsh-alive/pull/18) |
 | 0008 | [A workouts post on rep ranges, grounded in PubMed](0008-rep-ranges-post.md) | [#19](https://github.com/chiduso-sh/wsh-alive/pull/19) |
+| 0009 | [A nutrition post debunking the anabolic-window myth](0009-anabolic-window-post.md) | [#20](https://github.com/chiduso-sh/wsh-alive/pull/20) |
