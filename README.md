@@ -71,11 +71,19 @@ Article body in Markdown.
 
 The post appears on the journal, its category page, the home page, the sitemap and the assistant's results after the next build.
 
+Article extras:
+
+- Every `## ` heading gets an anchor and an entry in "On this page" (shown when there are two or more).
+- `[DOI](https://doi.org/...)` renders as a small DOI pill; any DOI link also adds "Research-led" to the article's meta line.
+- `> ` is a pull quote, and a `1.` list renders as numbered step cards.
+- `<Stat value="+41%">What the number measures.</Stat>` is a forest stat callout.
+- `<Footnote>Sources and the not-medical-advice line.</Footnote>` closes the article.
+
 ## Project layout
 
 ```
 app/
-  page.tsx                 home: hero, category bar, featured posts, newsletter
+  page.tsx                 home: hero, pillars, featured reads, pull quote, newsletter
   blog/, blog/[slug]/      journal and article pages
   [category]/              /workouts, /nutrition, /lifestyle, /mindfulness
   about/ privacy/ contact/ subscribe/ unsubscribe/

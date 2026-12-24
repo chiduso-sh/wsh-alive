@@ -17,8 +17,8 @@ import type { PostMeta } from "@/lib/posts";
 type Variant = "lead" | "compact" | "grid" | "feature";
 
 export default function ArticleCard({
-  post, variant, headingLevel = "h3", titleClass, badge, className = "",
-}: { post: PostMeta; variant: Variant; headingLevel?: "h2" | "h3"; titleClass?: string; badge?: string; className?: string }) {
+  post, variant, headingLevel = "h3", titleClass, badge, excerpt = true, className = "",
+}: { post: PostMeta; variant: Variant; headingLevel?: "h2" | "h3"; titleClass?: string; badge?: string; excerpt?: boolean; className?: string }) {
   const Title = headingLevel;
   const titleId = `${variant}-${post.slug}`;
   const meta = (
@@ -75,7 +75,7 @@ export default function ArticleCard({
       >
         {post.title}
       </Title>
-      <p className={`m-0 text-body ${lead ? "max-w-[620px] text-lg leading-relaxed xl:text-[21px]" : "text-base leading-relaxed"}`}>{post.excerpt}</p>
+      {excerpt && <p className={`m-0 text-body ${lead ? "max-w-[620px] text-lg leading-relaxed xl:text-[21px]" : "text-base leading-relaxed"}`}>{post.excerpt}</p>}
     </Link>
   );
 }
