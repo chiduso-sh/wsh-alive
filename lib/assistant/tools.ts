@@ -30,7 +30,7 @@ export function buildTools(ip: string) {
       }),
       execute: async ({ category }): Promise<PostSummary[]> => {
         try {
-          return getAllPosts(category).map(({ slug, title, category, readTime, excerpt }) => ({ slug, title, category, readTime, excerpt }));
+          return getAllPosts(category).map(({ slug, title, category, readTime, excerpt, art }) => ({ slug, title, category, readTime, excerpt, art }));
         } catch {
           throw new SafeToolError("The articles couldn't be loaded right now.");
         }
