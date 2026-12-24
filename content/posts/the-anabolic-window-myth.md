@@ -14,7 +14,7 @@ It's a tidy story. It's also, when you check it against the actual trials, not t
 
 ## What the meta-analysis found
 
-According to PubMed, a 2013 meta-analysis pooled 20 strength studies and 23 hypertrophy studies to test exactly this. A first, naive look suggested a small benefit to timing protein around training. But when the researchers controlled for the obvious confounder — **how much protein people ate in total across the day** — the timing effect vanished. No significant difference in strength. No significant difference in muscle growth. The single strongest predictor of hypertrophy wasn't *when* people ate their protein; it was *how much* they ate ([DOI](https://doi.org/10.1186/1550-2783-10-53)).
+According to PubMed, a 2013 meta-analysis pooled 20 strength studies and 23 hypertrophy studies to test exactly this. A first, naive look suggested a small benefit to timing protein around training. But when the researchers controlled for the obvious confounder — **how much protein people ate in total across the day** — the timing effect vanished. No significant difference in strength. No significant difference in muscle growth. The single strongest predictor of hypertrophy wasn't *when* people ate their protein; it was *how much* they ate [DOI](https://doi.org/10.1186/1550-2783-10-53).
 
 In plain terms: the people who seemed to benefit from the post-workout shake were mostly just the people eating more protein overall. Once everyone's daily total was matched, the window closed — because it was never really open.
 
@@ -24,7 +24,7 @@ Why does this happen? Because a meal keeps feeding your bloodstream amino acids 
 
 So if timing is a rounding error, what should you aim at? A total.
 
-A 2018 systematic review and meta-regression of 49 trials and 1,863 people pinned it down. Protein supplementation reliably improved strength and muscle size during resistance training — but the benefit flattened out: intakes beyond roughly **1.6 grams of protein per kilogram of bodyweight per day** produced no further gains in lean mass ([DOI](https://doi.org/10.1136/bjsports-2017-097608)).
+A 2018 systematic review and meta-regression of 49 trials and 1,863 people pinned it down. Protein supplementation reliably improved strength and muscle size during resistance training — but the benefit flattened out: intakes beyond roughly **1.6 grams of protein per kilogram of bodyweight per day** produced no further gains in lean mass [DOI](https://doi.org/10.1136/bjsports-2017-097608).
 
 That's the number that matters. For a 70 kg person, about 112 g of protein a day. Hit that, spread across your normal meals, and you've done the thing the anabolic-window ritual was only pretending to do.
 
@@ -44,6 +44,4 @@ Debunking a myth doesn't mean timing *never* matters — it means it matters far
 
 The post-workout shake isn't harmful — it's a perfectly good way to get some of your daily protein, and if the ritual helps you stay consistent, keep it. Just drop the anxiety that came bolted onto it. Muscle is built over days and weeks of hitting your total, not in a frantic half-hour after the last rep.
 
----
-
-*Research summarised here was retrieved from PubMed. This article is educational and not a substitute for individual medical or nutritional advice.*
+<Footnote>Research summarised here was retrieved from PubMed. This article is educational and not a substitute for individual medical or nutritional advice.</Footnote>
