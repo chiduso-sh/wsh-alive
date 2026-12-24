@@ -40,13 +40,14 @@ export function Badge({
   );
 }
 
-export type ButtonVariant = "sprout" | "paper" | "forest" | "outline" | "outline-dark";
+export type ButtonVariant = "sprout" | "paper" | "forest" | "outline" | "outline-forest" | "outline-dark";
 
 const VARIANT: Record<ButtonVariant, string> = {
   sprout: "bg-sprout text-forest hover:bg-sprout-hover",
   paper: "bg-paper text-forest hover:bg-paper-hover",
   forest: "bg-forest text-paper",
   outline: "border border-line text-forest hover:bg-sage-soft",
+  "outline-forest": "border border-forest text-forest hover:bg-sage-soft",
   "outline-dark": "border border-line-dark text-on-dark hover:bg-forest-raised",
 };
 
@@ -101,11 +102,11 @@ export function Wordmark({ tone = "light", className = "" }: { tone?: "light" | 
 
 // Section title with an optional italic tail ("Four pillars, *one practice.*").
 export function SectionHeader({
-  title, italicTail, aside, className = "",
-}: { title: string; italicTail?: string; aside?: React.ReactNode; className?: string }) {
+  title, italicTail, aside, headingId, className = "",
+}: { title: string; italicTail?: string; aside?: React.ReactNode; headingId?: string; className?: string }) {
   return (
     <div className={`reveal flex flex-wrap items-end justify-between gap-4 ${className}`}>
-      <h2 className="m-0 font-serif text-section font-[350] tracking-[-0.02em]">
+      <h2 id={headingId} className="m-0 font-serif text-section font-[350] tracking-[-0.02em]">
         {title}{italicTail && <> <em className="font-light">{italicTail}</em></>}
       </h2>
       {aside}
