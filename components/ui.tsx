@@ -29,9 +29,12 @@ export function Kicker({ children, className = "" }: { children: React.ReactNode
   return <span className={`text-xs font-semibold uppercase tracking-[0.12em] text-clay ${className}`}>{children}</span>;
 }
 
-export function Badge({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Badge({
+  children, tone = "sage", className = "",
+}: { children: React.ReactNode; tone?: "sage" | "sprout"; className?: string }) {
+  const colours = tone === "sprout" ? "bg-sprout text-forest" : "bg-sage-soft text-moss";
   return (
-    <span className={`inline-flex w-fit items-center rounded-full bg-sage-soft px-2.5 py-[5px] text-xs font-semibold uppercase tracking-[0.08em] text-moss ${className}`}>
+    <span className={`inline-flex w-fit items-center rounded-full px-2.5 py-[5px] text-xs font-semibold uppercase tracking-[0.08em] ${colours} ${className}`}>
       {children}
     </span>
   );
