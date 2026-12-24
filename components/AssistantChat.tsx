@@ -8,14 +8,20 @@ import {
   lastAssistantMessageIsCompleteWithApprovalResponses,
   lastAssistantMessageIsCompleteWithToolCalls,
 } from "ai";
+import { ArtFrame } from "@/components/CategoryArt";
+import Icon from "@/components/Icon";
+import { buttonClass } from "@/components/ui";
+import { DEFAULT_ART } from "@/lib/art";
 import { isNavPath, type PostSummary } from "@/lib/assistant/catalog";
 import { OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/assistant/open-chat";
 import type { AssistantMessage } from "@/lib/assistant/tools";
+import { CATEGORIES as CATEGORY_INFO, isCategory } from "@/lib/categories";
 
 const STORAGE_KEY = "wsh-alive-assistant-v1";
 const MAX_STORED = 30;
 const MAX_TOOL_ROUNDS = 4;
-const GREETING = "Hi! I'm your WSH Alive guide 🌿 Ask me about workouts, nutrition, or anything on the blog.";
+const GREETING = "Hi! I'm your WSH Alive guide. Ask me about workouts, nutrition, or anything on the blog.";
+const SUGGESTIONS = ["How much protein a day?", "Is heavy lifting safe?", "Morning routine ideas"];
 
 // Runs on the server too (window is undefined there), which is fine: the panel
 // starts closed, so stored messages never affect the server-rendered HTML.
@@ -52,28 +58,38 @@ function errorText(err: Error) {
 }
 
 function Bubble({ from, children }: { from: "user" | "assistant"; children: React.ReactNode }) {
-  return (
-    <div className={`flex ${from === "user" ? "justify-end" : "justify-start"}`}>
-      <div className={`max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed font-light whitespace-pre-wrap
-        ${from === "user" ? "bg-moss text-white rounded-br-sm" : "bg-paper text-forest rounded-bl-sm border border-line"}`}>
-        {children}
-      </div>
+  return from === "user" ? (
+    <div className="max-w-[80%] self-end whitespace-pre-wrap rounded-[18px_18px_4px_18px] bg-forest px-4 py-3 text-[15px] leading-normal text-paper">
+      {children}
+    </div>
+  ) : (
+    <div className="max-w-[88%] self-start whitespace-pre-wrap rounded-[18px_18px_18px_4px] border border-line bg-card px-4 py-3.5 text-[15px] leading-[1.55] text-ink">
+      {children}
     </div>
   );
 }
 
+// Articles the assistant found, as small cards that open the article.
 function PostCards({ posts }: { posts: PostSummary[] }) {
   if (!posts.length) return null;
   return (
-    <ul className="flex flex-col gap-2 max-w-[90%]">
-      {posts.map(p => (
-        <li key={p.slug}>
-          <Link href={`/blog/${p.slug}`} className="block no-underline rounded-xl border border-line bg-card px-4 py-3 hover:border-moss transition-colors">
-            <span className="block text-[10px] tracking-widest uppercase text-clay">{p.category} · {p.readTime}</span>
-            <span className="block font-serif text-sm text-forest leading-snug mt-1">{p.title}</span>
-          </Link>
-        </li>
-      ))}
+    <ul className="m-0 flex max-w-[88%] list-none flex-col gap-2 self-start p-0">
+      {posts.map(p => {
+        const category = isCategory(p.category) ? p.category : null;
+        return (
+          <li key={p.slug}>
+            <Link href={`/blog/${p.slug}`} className="card flex items-center gap-3 rounded-2xl border border-line bg-paper p-2.5 transition-colors hover:border-moss">
+              <ArtFrame art={p.art ?? (category ? DEFAULT_ART[category] : "breath")} className="size-14 shrink-0 rounded-[10px]" />
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-clay">
+                  {category ? CATEGORY_INFO[category].label : p.category} · {p.readTime}
+                </span>
+                <span className="ttl font-serif text-[15px] leading-[1.25] text-forest">{p.title}</span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -86,6 +102,8 @@ export default function AssistantChat() {
   const [failure, setFailure] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   const { messages, setMessages, sendMessage, addToolOutput, addToolApprovalResponse, status, stop, clearError } = useChat<AssistantMessage>({
     messages: initial,
@@ -130,16 +148,21 @@ export default function AssistantChat() {
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
   }, []);
 
+  // Focus moves into the panel on open and back to the launcher on close.
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      if (wasOpen.current) launcherRef.current?.focus();
+      wasOpen.current = false;
+      return;
+    }
+    wasOpen.current = true;
     inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  function send() {
-    const text = input.trim();
+  function send(text = input.trim()) {
     if (!text || busy) return;
     setInput("");
     setFailure(null);
@@ -162,25 +185,37 @@ export default function AssistantChat() {
   return (
     <>
       {open && (
-        <div role="dialog" aria-label="WSH Alive guide"
-          className="fixed bottom-24 right-6 z-50 w-80 md:w-96 max-h-[520px] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-line bg-paper">
-          <div className="flex items-center justify-between px-5 py-4 bg-moss">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-sage-soft flex items-center justify-center text-sm" aria-hidden>🌿</div>
-              <div>
-                <p className="text-white text-sm font-medium leading-none">WSH Alive Guide</p>
-                <p className="text-sage-soft text-xs font-light mt-0.5">Powered by Gemini</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              {messages.length > 0 && (
-                <button onClick={restart} className="text-white/70 hover:text-white text-xs font-light">New chat</button>
-              )}
-              <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-white/70 hover:text-white text-xl leading-none">×</button>
-            </div>
+        <div
+          role="dialog" aria-label="Ask WSH"
+          className="rise fixed inset-0 z-[60] flex flex-col overflow-hidden bg-paper md:inset-auto md:right-8 md:bottom-7 md:h-[min(680px,calc(100%-56px))] md:w-[420px] md:rounded-[28px] md:border md:border-line md:shadow-panel"
+        >
+          <div className="on-dark flex items-center gap-3 bg-forest px-5 py-[18px] text-on-dark">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-moss text-sprout" aria-hidden="true">
+              <Icon name="leaf" size={20} strokeWidth={1.8} />
+            </span>
+            <span className="flex min-w-0 flex-auto flex-col">
+              <span className="font-serif text-xl leading-tight">Ask WSH</span>
+              <span className="text-xs text-on-dark-subtle">The journal&apos;s assistant</span>
+            </span>
+            {messages.length > 0 && (
+              <button type="button" onClick={restart} className="h-11 rounded-full px-3 text-[13px] text-on-dark-nav transition-colors hover:text-on-dark">
+                New chat
+              </button>
+            )}
+            <button
+              type="button" onClick={() => setOpen(false)} aria-label="Close chat"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-dark transition-colors hover:bg-forest-raised"
+            >
+              <Icon name="close" size={18} strokeWidth={2} />
+            </button>
           </div>
 
-          <div role="log" aria-live="polite" className="flex-1 min-h-0 max-h-[340px] overflow-y-auto px-4 py-4 flex flex-col gap-3">
+          <p className="m-0 bg-warn-bg px-5 py-2.5 text-xs leading-[1.45] text-warn-ink">
+            Chats are sent to Google&apos;s Gemini and may be reviewed. Please don&apos;t share health or contact details.{" "}
+            <Link href="/privacy#the-assistant" className="underline underline-offset-2">Privacy</Link>
+          </p>
+
+          <div role="log" aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5">
             <Bubble from="assistant">{GREETING}</Bubble>
 
             {messages.map(message => (
@@ -197,13 +232,16 @@ export default function AssistantChat() {
                     case "tool-subscribe_user":
                       if (part.state !== "approval-requested" || part.approval.isAutomatic) return null;
                       return (
-                        <div key={key} className="max-w-[85%] px-4 py-3 rounded-2xl rounded-bl-sm bg-paper border border-line text-sm text-forest font-light">
-                          <p>Send a confirmation email to <span className="font-normal">{part.input.email}</span> so {part.input.name} can join the weekly wellness letter?</p>
-                          <div className="flex gap-2 mt-3">
-                            <button onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: true })}
-                              className="px-4 py-1.5 rounded-full bg-moss text-white text-xs hover:bg-muted transition-colors">Yes</button>
-                            <button onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: false, reason: "The visitor declined." })}
-                              className="px-4 py-1.5 rounded-full border border-line text-forest text-xs hover:border-moss transition-colors">No</button>
+                        <div key={key} className="flex flex-col gap-3 rounded-[18px] border border-moss bg-sage-soft p-4">
+                          <p className="m-0 text-sm leading-normal text-forest">
+                            <strong className="font-semibold">Subscribe to the weekly letter?</strong>{" "}
+                            I&apos;ll send a confirmation link to <span className="font-medium">{part.input.email}</span> so {part.input.name} can join. Nothing happens until you approve.
+                          </p>
+                          <div className="flex gap-2">
+                            <button type="button" onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: true })}
+                              className={buttonClass("forest", "md", "h-11 flex-1 text-sm")}>Approve</button>
+                            <button type="button" onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: false, reason: "The visitor declined." })}
+                              className={buttonClass("outline-forest", "md", "h-11 flex-1 text-sm font-medium")}>Not now</button>
                           </div>
                         </div>
                       );
@@ -215,40 +253,58 @@ export default function AssistantChat() {
             ))}
 
             {typing && (
-              <div className="flex justify-start" aria-label="Guide is typing">
-                <div className="bg-paper border border-line px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1 items-center">
-                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:0ms]" />
-                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:150ms]" />
-                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:300ms]" />
-                </div>
+              <div className="flex items-center gap-1 self-start rounded-[18px_18px_18px_4px] border border-line bg-card px-4 py-3.5">
+                <span className="sr-only">WSH is typing</span>
+                <span className="size-1.5 animate-bounce rounded-full bg-muted [animation-delay:0ms]" aria-hidden="true" />
+                <span className="size-1.5 animate-bounce rounded-full bg-muted [animation-delay:150ms]" aria-hidden="true" />
+                <span className="size-1.5 animate-bounce rounded-full bg-muted [animation-delay:300ms]" aria-hidden="true" />
               </div>
             )}
             {failure && <Bubble from="assistant">{failure}</Bubble>}
             <div ref={bottomRef} />
           </div>
 
-          <form className="px-4 py-3 border-t border-line flex gap-2" onSubmit={e => { e.preventDefault(); send(); }}>
-            <input ref={inputRef} value={input} onChange={e => setInput(e.target.value)} maxLength={2000}
-              aria-label="Message the guide" placeholder="Ask me anything..."
-              className="flex-1 text-sm px-4 py-2 rounded-full border border-line bg-card text-forest placeholder:text-muted outline-none focus:border-moss transition-colors"
+          {messages.length === 0 && (
+            <ul className="m-0 flex list-none gap-2 overflow-x-auto px-5 pt-3 pb-0.5" aria-label="Suggested questions">
+              {SUGGESTIONS.map(text => (
+                <li key={text} className="shrink-0">
+                  <button
+                    type="button" onClick={() => send(text)} disabled={busy}
+                    className="h-9 whitespace-nowrap rounded-full border border-line bg-paper px-3.5 text-[13px] font-medium text-forest transition-colors hover:bg-sage-soft disabled:opacity-50"
+                  >
+                    {text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <form className="flex items-center gap-2.5 px-5 pt-3 pb-5" onSubmit={e => { e.preventDefault(); send(); }}>
+            <label htmlFor="chat-input" className="sr-only">Message</label>
+            <input
+              id="chat-input" ref={inputRef} value={input} onChange={e => setInput(e.target.value)} maxLength={2000}
+              placeholder="Ask about any article…" autoComplete="off"
+              className="h-12 min-w-0 flex-auto rounded-full border border-line bg-card px-[18px] text-[15px] text-ink outline-none transition-colors placeholder:text-placeholder focus:border-moss"
             />
-            <button type="submit" disabled={!input.trim() || busy || awaitingApproval} aria-label="Send message"
-              className="w-9 h-9 rounded-full bg-moss text-white flex items-center justify-center flex-shrink-0 hover:bg-muted transition-colors disabled:opacity-40">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-              </svg>
+            <button
+              type="submit" disabled={!input.trim() || busy || awaitingApproval} aria-label="Send message"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-forest text-sprout transition-opacity disabled:opacity-40"
+            >
+              <Icon name="arrow" size={20} strokeWidth={2} />
             </button>
           </form>
         </div>
       )}
 
-      <button onClick={() => setOpen(o => !o)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-moss text-white shadow-lg hover:bg-muted transition-all hover:scale-105 flex items-center justify-center"
-        aria-label={open ? "Close AI chat" : "Open AI chat"} aria-expanded={open}>
-        {open
-          ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          : <span className="text-2xl" aria-hidden>🌿</span>}
-      </button>
+      {!open && (
+        <button
+          ref={launcherRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
+          className="pill on-dark fixed right-5 bottom-5 z-50 inline-flex h-12 items-center gap-2.5 rounded-full border border-line-dark bg-forest-raised px-5 text-[15px] font-semibold text-on-dark shadow-pill md:right-8 md:bottom-7"
+        >
+          <Icon name="leaf" size={18} strokeWidth={1.8} className="text-sprout" />
+          Ask WSH
+        </button>
+      )}
     </>
   );
 }
