@@ -62,6 +62,8 @@ category: workouts        # workouts | nutrition | lifestyle | mindfulness
 date: "2026-04-22"
 readTime: "8 min read"
 coverImage: "/images/slow.jpg"   # optional
+art: waves                         # optional cover motif: barbell, bowl, plate, waves, sunrise, breath
+pullQuote: "One line for the homepage quote band"   # optional
 ---
 
 Article body in Markdown.
@@ -81,7 +83,7 @@ app/
   api/subscribe/           newsletter signup, confirm
   api/unsubscribe/         one-click unsubscribe
   sitemap.ts robots.ts
-components/                SiteHeader, SiteFooter, ui primitives, Icon, NewsletterForm, AssistantChat
+components/                SiteHeader, SiteFooter, ui primitives, Icon, CategoryArt, ArticleCard, PillarCard, NewsletterPanel, SubscribeForm, AssistantChat
 lib/
   posts.ts                 reads and validates content/posts
   categories.ts            the single list of categories (pillars)

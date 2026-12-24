@@ -23,7 +23,7 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - Files use CRLF line endings, so `sed` matches can fail. Prefer the Edit tool.
 
 ## Architecture
-- **Posts:** `content/posts/*.md`, read by `lib/posts.ts` (server-only, fs + gray-matter). Slugs must match `^[a-z0-9]+(-[a-z0-9]+)*$`; frontmatter is validated with zod and a bad post fails the build. `/blog/[slug]` and `/[category]` are static with `dynamicParams = false`.
+- **Posts:** `content/posts/*.md`, read by `lib/posts.ts` (server-only, fs + gray-matter). Slugs must match `^[a-z0-9]+(-[a-z0-9]+)*$`; frontmatter is validated with zod and a bad post fails the build. Optional `art` picks the cover motif (`lib/art.ts`, default per category) and `pullQuote` feeds the homepage quote band. `/blog/[slug]` and `/[category]` are static with `dynamicParams = false`.
 - **Categories:** `lib/categories.ts` is the single list (slugs, labels, line-icon names). Everything else imports from it, including the assistant's tool schema via `lib/assistant/catalog.ts`.
 - **Assistant:** `app/api/chat/route.ts` streams from Gemini via Vercel AI SDK v7 (`ai`, `@ai-sdk/google`, `@ai-sdk/react`). Tools live in `lib/assistant/tools.ts`: `get_posts`, `navigate_to`, `subscribe_user` (needs the visitor's approval in the chat). The client is `components/AssistantChat.tsx`; history is kept in `sessionStorage` only.
 - **Newsletter:** `lib/newsletter/`. Double opt-in with stateless HMAC-signed tokens (`token.ts`, needs `NEWSLETTER_SECRET`), so there is no database. Contacts live in Resend. Routes: `/api/subscribe`, `/api/subscribe/confirm`, `/api/unsubscribe` (one-click, `List-Unsubscribe` headers).

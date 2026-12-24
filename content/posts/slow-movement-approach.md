@@ -4,6 +4,7 @@ excerpt: "Reclaiming fitness from hustle culture — how intentional, low-intens
 category: workouts
 date: "2026-04-22"
 readTime: "8 min read"
+art: waves
 ---
 
 ## The problem with always going hard

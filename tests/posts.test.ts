@@ -2,7 +2,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { categoryCounts, getAllPosts, getPostBySlug } from "@/lib/posts";
 
 // Slugs arrive from the URL, so getPostBySlug must reject anything that isn't a
 // plain lowercase-hyphen slug before it touches the filesystem.
@@ -71,5 +71,21 @@ describe("frontmatter validation", () => {
     write("c.md", `---\ntitle: C\nexcerpt: E\ncategory: workouts\ndate: 2026-02-01\nreadTime: 1 min\n---\n`);
     expect(getAllPosts(undefined, dir).map(p => p.slug)).toEqual(["b", "c", "a"]);
     expect(getAllPosts("workouts", dir).map(p => p.slug)).toEqual(["c", "a"]);
+  });
+
+  it("breaks a date tie by slug and counts posts per category", () => {
+    write("aa.md", `---\ntitle: AA\nexcerpt: E\ncategory: lifestyle\ndate: 2026-03-01\nreadTime: 1 min\n---\n`);
+    expect(getAllPosts(undefined, dir).map(p => p.slug)).toEqual(["aa", "b", "c", "a"]);
+    expect(categoryCounts(dir)).toEqual({ workouts: 2, nutrition: 1, lifestyle: 1, mindfulness: 0 });
+    fs.rmSync(path.join(dir, "aa.md"));
+  });
+
+  it("accepts a known art motif and a pull quote, and rejects an unknown motif", () => {
+    write("art.md", `---\ntitle: T\nexcerpt: E\ncategory: workouts\ndate: 2026-04-22\nreadTime: 1 min\nart: waves\npullQuote: Slow down.\n---\n`);
+    expect(getPostBySlug("art", dir)?.meta).toMatchObject({ art: "waves", pullQuote: "Slow down." });
+    fs.rmSync(path.join(dir, "art.md"));
+    write("bad-art.md", `---\ntitle: T\nexcerpt: E\ncategory: workouts\ndate: 2026-04-22\nreadTime: 1 min\nart: rocket\n---\n`);
+    expect(() => getAllPosts(undefined, dir)).toThrow(/art/);
+    fs.rmSync(path.join(dir, "bad-art.md"));
   });
 });
