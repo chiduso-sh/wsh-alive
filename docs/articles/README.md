@@ -24,3 +24,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0018 | [Redesign Privacy page: summary, contents, warning callout](0018-redesign-privacy.md) | [#29](https://github.com/chiduso-sh/wsh-alive/pull/29) |
 | 0019 | [Redesign the 404 page](0019-redesign-not-found.md) | [#30](https://github.com/chiduso-sh/wsh-alive/pull/30) |
 | 0020 | [Redesign the assistant chat](0020-redesign-chat.md) | [#31](https://github.com/chiduso-sh/wsh-alive/pull/31) |
+| 0021 | [Lighthouse pass, and a lighter chat launcher](0021-lighthouse-pass.md) | [#32](https://github.com/chiduso-sh/wsh-alive/pull/32) |
