@@ -54,7 +54,7 @@ function Bubble({ from, children }: { from: "user" | "assistant"; children: Reac
   return (
     <div className={`flex ${from === "user" ? "justify-end" : "justify-start"}`}>
       <div className={`max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed font-light whitespace-pre-wrap
-        ${from === "user" ? "bg-sage text-white rounded-br-sm" : "bg-cream text-bark rounded-bl-sm border border-mist"}`}>
+        ${from === "user" ? "bg-moss text-white rounded-br-sm" : "bg-paper text-forest rounded-bl-sm border border-line"}`}>
         {children}
       </div>
     </div>
@@ -67,9 +67,9 @@ function PostCards({ posts }: { posts: PostSummary[] }) {
     <ul className="flex flex-col gap-2 max-w-[90%]">
       {posts.map(p => (
         <li key={p.slug}>
-          <Link href={`/blog/${p.slug}`} className="block no-underline rounded-xl border border-mist bg-white px-4 py-3 hover:border-sage transition-colors">
-            <span className="block text-[10px] tracking-widest uppercase text-earth">{p.category} · {p.readTime}</span>
-            <span className="block font-serif text-sm text-bark leading-snug mt-1">{p.title}</span>
+          <Link href={`/blog/${p.slug}`} className="block no-underline rounded-xl border border-line bg-card px-4 py-3 hover:border-moss transition-colors">
+            <span className="block text-[10px] tracking-widest uppercase text-clay">{p.category} · {p.readTime}</span>
+            <span className="block font-serif text-sm text-forest leading-snug mt-1">{p.title}</span>
           </Link>
         </li>
       ))}
@@ -150,13 +150,13 @@ export default function AssistantChat() {
     <>
       {open && (
         <div role="dialog" aria-label="WSH Alive guide"
-          className="fixed bottom-24 right-6 z-50 w-80 md:w-96 max-h-[520px] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-mist bg-warm-white">
-          <div className="flex items-center justify-between px-5 py-4 bg-sage">
+          className="fixed bottom-24 right-6 z-50 w-80 md:w-96 max-h-[520px] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-line bg-paper">
+          <div className="flex items-center justify-between px-5 py-4 bg-moss">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-sage-pale flex items-center justify-center text-sm" aria-hidden>🌿</div>
+              <div className="w-8 h-8 rounded-full bg-sage-soft flex items-center justify-center text-sm" aria-hidden>🌿</div>
               <div>
                 <p className="text-white text-sm font-medium leading-none">WSH Alive Guide</p>
-                <p className="text-sage-pale text-xs font-light mt-0.5">Powered by Gemini</p>
+                <p className="text-sage-soft text-xs font-light mt-0.5">Powered by Gemini</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -184,13 +184,13 @@ export default function AssistantChat() {
                     case "tool-subscribe_user":
                       if (part.state !== "approval-requested" || part.approval.isAutomatic) return null;
                       return (
-                        <div key={key} className="max-w-[85%] px-4 py-3 rounded-2xl rounded-bl-sm bg-cream border border-mist text-sm text-bark font-light">
+                        <div key={key} className="max-w-[85%] px-4 py-3 rounded-2xl rounded-bl-sm bg-paper border border-line text-sm text-forest font-light">
                           <p>Send a confirmation email to <span className="font-normal">{part.input.email}</span> so {part.input.name} can join the weekly wellness letter?</p>
                           <div className="flex gap-2 mt-3">
                             <button onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: true })}
-                              className="px-4 py-1.5 rounded-full bg-sage text-white text-xs hover:bg-sage-light transition-colors">Yes</button>
+                              className="px-4 py-1.5 rounded-full bg-moss text-white text-xs hover:bg-muted transition-colors">Yes</button>
                             <button onClick={() => addToolApprovalResponse({ id: part.approval.id, approved: false, reason: "The visitor declined." })}
-                              className="px-4 py-1.5 rounded-full border border-mist text-bark text-xs hover:border-sage transition-colors">No</button>
+                              className="px-4 py-1.5 rounded-full border border-line text-forest text-xs hover:border-moss transition-colors">No</button>
                           </div>
                         </div>
                       );
@@ -203,10 +203,10 @@ export default function AssistantChat() {
 
             {typing && (
               <div className="flex justify-start" aria-label="Guide is typing">
-                <div className="bg-cream border border-mist px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1 items-center">
-                  <span className="w-1.5 h-1.5 bg-sage-light rounded-full animate-bounce [animation-delay:0ms]" />
-                  <span className="w-1.5 h-1.5 bg-sage-light rounded-full animate-bounce [animation-delay:150ms]" />
-                  <span className="w-1.5 h-1.5 bg-sage-light rounded-full animate-bounce [animation-delay:300ms]" />
+                <div className="bg-paper border border-line px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1 items-center">
+                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:0ms]" />
+                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:150ms]" />
+                  <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:300ms]" />
                 </div>
               </div>
             )}
@@ -214,13 +214,13 @@ export default function AssistantChat() {
             <div ref={bottomRef} />
           </div>
 
-          <form className="px-4 py-3 border-t border-mist flex gap-2" onSubmit={e => { e.preventDefault(); send(); }}>
+          <form className="px-4 py-3 border-t border-line flex gap-2" onSubmit={e => { e.preventDefault(); send(); }}>
             <input ref={inputRef} value={input} onChange={e => setInput(e.target.value)} maxLength={2000}
               aria-label="Message the guide" placeholder="Ask me anything..."
-              className="flex-1 text-sm px-4 py-2 rounded-full border border-mist bg-white text-bark placeholder:text-sage-light outline-none focus:border-sage transition-colors"
+              className="flex-1 text-sm px-4 py-2 rounded-full border border-line bg-card text-forest placeholder:text-muted outline-none focus:border-moss transition-colors"
             />
             <button type="submit" disabled={!input.trim() || busy || awaitingApproval} aria-label="Send message"
-              className="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center flex-shrink-0 hover:bg-sage-light transition-colors disabled:opacity-40">
+              className="w-9 h-9 rounded-full bg-moss text-white flex items-center justify-center flex-shrink-0 hover:bg-muted transition-colors disabled:opacity-40">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
               </svg>
@@ -230,7 +230,7 @@ export default function AssistantChat() {
       )}
 
       <button onClick={() => setOpen(o => !o)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-sage text-white shadow-lg hover:bg-sage-light transition-all hover:scale-105 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-moss text-white shadow-lg hover:bg-muted transition-all hover:scale-105 flex items-center justify-center"
         aria-label={open ? "Close AI chat" : "Open AI chat"} aria-expanded={open}>
         {open
           ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

@@ -1,72 +1,228 @@
 @import "tailwindcss";
 
-/* Fonts are self-hosted via next/font (see app/layout.tsx), which exposes them
-   as --font-playfair and --font-jost. No runtime request to Google Fonts. */
+/* Design tokens (docs/design/WSH-Alive-design-handoff.md, section 2). Every
+   colour the site uses lives here; components reference the utilities these
+   generate (bg-forest, text-muted, border-line, ...), never raw hex. The SVG
+   art components are the one exception. Fonts come from next/font in
+   app/layout.tsx, exposed as --font-fraunces and --font-inter. */
 
 @theme {
-  --color-sage: #6B7F5E;
-  --color-sage-light: #8FA07F;
-  --color-sage-pale: #EEF2EB;
-  --color-earth: #A07850;
-  --color-earth-light: #C4A882;
-  --color-cream: #F9F6F0;
-  --color-bark: #3D2E1E;
-  --color-mist: #D4DDD0;
-  --color-warm-white: #FDFAF5;
-  --font-serif: var(--font-playfair), 'Playfair Display', serif;
-  --font-sans: var(--font-jost), 'Jost', sans-serif;
+  /* Grounds */
+  --color-forest: #1C2A22;
+  --color-forest-raised: #263830;
+  --color-moss: #2E4A3A;
+  --color-paper: #F4F0E8;
+  --color-paper-hover: #E9E3D6;
+  --color-card: #FBF9F4;
+  --color-sage-soft: #DDE4D3;
+  --color-sand: #E9D9C6;
+  --color-wood: #EAD9BC;
+
+  /* Accents */
+  --color-sprout: #D4E08A;
+  --color-sprout-hover: #C6D477;
+  --color-clay: #9A4F2C;
+  --color-sage: #8FA889;
+
+  /* Text */
+  --color-ink: #2F3A33;
+  --color-body: #4A564F;
+  --color-muted: #5B6660;
+  --color-on-dark: #F4F0E8;
+  --color-on-dark-muted: #C5CEC6;
+  --color-on-dark-nav: #D3DAD2;
+  --color-on-dark-subtle: #A9B5AC;
+  --color-placeholder: #8E9C93;
+
+  /* Lines */
+  --color-line: #CFC8BA;
+  --color-line-dark: #3E5547;
+  --color-dash: #A8A091;
+  --color-link-line: #6F8576;
+  --color-doi-line: #B9C4B5;
+
+  /* Feedback */
+  --color-alert: #E8B48C;
+  --color-alert-text: #F2C9A8;
+  --color-warn-bg: #F6E7DC;
+  --color-warn-line: #E3C3AD;
+  --color-warn-ink: #4A2A18;
+
+  /* Type */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-display: clamp(60px, 8vw, 128px);
+  --text-display--line-height: 0.94;
+  --text-section: clamp(36px, 4.4vw, 56px);
+  --text-section--line-height: 1.02;
+  --text-quote: clamp(30px, 4.4vw, 64px);
+  --text-quote--line-height: 1.15;
+  --text-wordmark: clamp(80px, 15vw, 220px);
+  --text-wordmark--line-height: 0.85;
+
+  /* Radius */
+  --radius-input: 14px;
+  --radius-card: 18px;
+  --radius-cover: 24px;
+  --radius-panel: 32px;
+
+  /* Shadow */
+  --shadow-float: 0 24px 48px rgb(0 0 0 / 0.28);
+  --shadow-pill: 0 12px 32px rgb(28 42 34 / 0.3);
+  --shadow-panel: 0 40px 80px rgb(28 42 34 / 0.35);
+
+  /* Breakpoints: md 768 and lg 1024 as Tailwind ships them; xl moves to 1600 */
+  --breakpoint-xl: 1600px;
+
+  /* Motion (section 5.1) */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-draw: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-rise: rise 0.8s var(--ease-soft) both;
+  --animate-grow: grow 1s var(--ease-soft) both;
+  --animate-draw: draw 1.4s var(--ease-draw) both;
+  --animate-sway: sway 6s ease-in-out 2s infinite;
 }
 
-body {
-  background-color: #FDFAF5;
-  font-family: var(--font-jost), 'Jost', sans-serif;
-  color: #3D2E1E;
+/* Keyframes live outside @theme so they are always emitted. */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes grow { from { opacity: 0; transform: scale(0.85); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+  }
+  .font-serif, h1, h2, h3, h4 { font-optical-sizing: auto; }
+  ::placeholder { color: var(--color-placeholder); }
+  button { cursor: pointer; }
+
+  /* Focus: 2px outline, offset 3px; forest on light grounds, sprout on dark. */
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-sprout); }
 }
 
-/* Prose styles for blog posts (replaces @tailwindcss/typography) */
-.prose h1, .prose h2, .prose h3, .prose h4 {
-  font-family: var(--font-playfair), 'Playfair Display', serif;
+@layer components {
+  /* Container: 1280 (48px sides) → 1520 (64px) at XL; 32px tablet, 20px mobile. */
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .wrap-narrow { max-width: 1080px; }
+  /* Section rhythm: 64 mobile, 80 tablet, 96 laptop. */
+  .sec { padding-block: 64px; }
+
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 32px; }
+    .sec { padding-block: 80px; }
+  }
+  @media (min-width: 1024px) {
+    .wrap { padding-inline: 48px; }
+    /* Pages set their own laptop padding with lg: utilities, which win over this layer. */
+    .sec { padding-block: 96px; }
+  }
+  @media (min-width: 1600px) {
+    .wrap { max-width: 1520px; padding-inline: 64px; }
+    .wrap-narrow { max-width: 1240px; }
+  }
+
+  /* Grids: g4 4→2→1, g3 3→2→1, g2 2→2→1 (x4: 4 across at XL). */
+  .g4, .g3, .g2 { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .g4 { gap: 24px; }
+  .g3 { gap: 48px 40px; }
+  .g2 { gap: 56px 40px; }
+  @media (min-width: 768px) {
+    .g4, .g3, .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1600px) {
+    .g2.x4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* Hero entrance and art. Keyframes only define the start, so with motion
+     off every element simply sits in its finished state. */
+  .rise { animation: var(--animate-rise); }
+  .grow { transform-box: fill-box; transform-origin: 50% 50%; animation: var(--animate-grow); }
+  .ring { stroke-dasharray: 1; stroke-dashoffset: 0; animation: var(--animate-draw); }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: var(--animate-sway); }
+  /* Later visits in the same session skip the intro (see app/layout.tsx). */
+  .no-intro .intro, .no-intro .intro .rise, .no-intro .intro .grow, .no-intro .intro .ring { animation: none; }
+
+  /* Hover feedback */
+  .pill { transition: transform 0.2s var(--ease-soft), filter 0.2s var(--ease-soft), background-color 0.2s; }
+  .pill:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .nudge { transition: transform 0.25s; }
+  a:hover .nudge, button:hover .nudge { transform: translateX(4px); }
+  .card .lift { transition: transform 0.5s var(--ease-soft); }
+  .card:hover .lift { transform: scale(1.04); }
+  .card:hover .ttl { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .chip { transition: background-color 0.2s, color 0.2s; }
+
+  /* PillarCard: the top rule thickens, the text slides and the name turns italic. */
+  .pillar { transition: box-shadow 0.25s; }
+  .pillar:hover { box-shadow: inset 0 3px 0 var(--color-forest); }
+  .pillar .pslide { transition: transform 0.35s var(--ease-soft), color 0.25s, letter-spacing 0.35s; }
+  .pillar:hover .pslide { transform: translateX(8px); }
+  .pillar:hover .pnum, .pillar:hover .pcount { color: var(--color-forest); }
+  .pillar:hover .pname { color: var(--color-moss); font-style: italic; letter-spacing: -0.02em; }
+  .pillar .pgo { display: inline-block; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s, transform 0.35s var(--ease-soft); }
+  .pillar:hover .pgo { opacity: 1; transform: none; }
+
+  /* Underlined text link; the rule takes the text colour on hover. */
+  .text-link { border-bottom: 1px solid var(--link-line, currentColor); padding-bottom: 4px; transition: border-color 0.2s; }
+  .text-link:hover { border-color: currentColor; }
+}
+
+/* Scroll reveal: CSS scroll-driven, no JS. Without support, content shows as is. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Article prose (hand-written; @tailwindcss/typography broke the build). */
+.prose { font-size: 17px; line-height: 1.75; color: var(--color-ink); }
+@media (min-width: 768px) { .prose { font-size: 19px; } }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 {
+  font-family: var(--font-serif);
   font-weight: 400;
-  color: #3D2E1E;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+  font-size: clamp(28px, 2.6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-forest);
+  margin-top: 56px;
+  scroll-margin-top: 96px;
 }
-.prose h1 { font-size: 2.25rem; }
-.prose h2 { font-size: 1.75rem; }
-.prose h3 { font-size: 1.35rem; }
-.prose p {
-  color: #6A5A4A;
-  font-weight: 300;
-  line-height: 1.85;
-  margin-bottom: 1.25rem;
+.prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--color-forest);
+  margin-top: 40px;
+  scroll-margin-top: 96px;
 }
-.prose a { color: #6B7F5E; text-decoration: underline; }
-.prose a:hover { color: #A07850; }
-.prose strong { color: #3D2E1E; font-weight: 500; }
-.prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
-.prose li { color: #6A5A4A; font-weight: 300; line-height: 1.8; margin-bottom: 0.4rem; }
-.prose blockquote {
-  border-left: 3px solid #D4DDD0;
-  padding-left: 1.25rem;
-  color: #8FA07F;
-  font-style: italic;
-  margin: 1.5rem 0;
-}
-.prose code {
-  background: #EEF2EB;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  color: #3D2E1E;
-}
-.prose pre {
-  background: #3D2E1E;
-  color: #EEF2EB;
-  padding: 1.25rem;
-  border-radius: 8px;
-  overflow-x: auto;
-  margin-bottom: 1.25rem;
-}
-.prose hr { border-color: #D4DDD0; margin: 2rem 0; }
-.prose img { border-radius: 8px; margin: 1.5rem 0; width: 100%; }
+.prose h2 + *, .prose h3 + * { margin-top: 16px; }
+.prose a { color: var(--color-moss); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover { color: var(--color-forest); }
+.prose strong { color: var(--color-forest); font-weight: 600; }
+.prose ul { padding-left: 1.25em; list-style: disc; }
+.prose ul li::marker { color: var(--color-clay); }
+.prose li + li { margin-top: 0.5em; }
+.prose code { background: var(--color-sage-soft); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.875em; }
+.prose hr { border: 0; border-top: 1px solid var(--color-line); margin-block: 2.5em; }
+.prose img { border-radius: var(--radius-card); width: 100%; }

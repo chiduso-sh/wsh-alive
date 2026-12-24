@@ -12,11 +12,11 @@ const LAST_UPDATED = "December 18, 2026";
 export default function PrivacyPage() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
-      <p className="text-xs tracking-widest uppercase text-earth font-medium mb-4">Privacy</p>
-      <h1 className="font-serif text-5xl text-bark font-normal leading-tight mb-4">
-        Your data,<br /><em className="text-sage">kept simple.</em>
+      <p className="text-xs tracking-widest uppercase text-clay font-medium mb-4">Privacy</p>
+      <h1 className="font-serif text-5xl text-forest font-normal leading-tight mb-4">
+        Your data,<br /><em className="text-moss">kept simple.</em>
       </h1>
-      <p className="text-xs text-sage-light mb-10">Last updated {LAST_UPDATED}</p>
+      <p className="text-xs text-muted mb-10">Last updated {LAST_UPDATED}</p>
 
       <div className="prose">
         <p>

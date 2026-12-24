@@ -52,7 +52,8 @@ export function getAllPosts(categoryFilter?: string, dir = postsDir): PostMeta[]
     .filter(f => f.endsWith(".mdx") || f.endsWith(".md"))
     .map(file => readPost(file, dir).meta)
     .filter(p => !categoryFilter || p.category === categoryFilter)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    // Newest first; posts on the same day keep a stable order by slug.
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));
 }
 
 export function getPostBySlug(slug: string, dir = postsDir) {

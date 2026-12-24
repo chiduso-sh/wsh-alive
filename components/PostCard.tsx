@@ -6,8 +6,8 @@ import { CATEGORIES } from "@/lib/categories";
 export default function PostCard({ post, large = false }: { post: PostMeta; large?: boolean }) {
   return (
     <Link href={`/blog/${post.slug}`} className="no-underline group h-full">
-      <article className="rounded-xl overflow-hidden border border-mist bg-white h-full flex flex-col transition-transform duration-200 group-hover:-translate-y-1">
-        <div className={`relative flex items-center justify-center ${large ? "h-72" : "h-48"} ${CATEGORIES[post.category].cardBg}`}>
+      <article className="rounded-xl overflow-hidden border border-line bg-card h-full flex flex-col transition-transform duration-200 group-hover:-translate-y-1">
+        <div className={`relative flex items-center justify-center ${large ? "h-72" : "h-48"} bg-sage-soft`}>
           {post.coverImage ? (
             <Image src={post.coverImage} alt={post.title} fill className="object-cover" />
           ) : (
@@ -22,14 +22,14 @@ export default function PostCard({ post, large = false }: { post: PostMeta; larg
           )}
         </div>
         <div className="p-5 flex flex-col flex-1">
-          <span className={`text-xs tracking-widest uppercase font-medium mb-2 ${CATEGORIES[post.category].tagText}`}>
+          <span className={`text-xs tracking-widest uppercase font-medium mb-2 text-clay`}>
             {CATEGORIES[post.category].label}
           </span>
-          <h2 className={`font-serif text-bark leading-snug mb-2 font-normal ${large ? "text-2xl" : "text-lg"}`}>
+          <h2 className={`font-serif text-forest leading-snug mb-2 font-normal ${large ? "text-2xl" : "text-lg"}`}>
             {post.title}
           </h2>
-          {large && <p className="text-sm text-[#6A5A4A] leading-relaxed font-light mb-4 flex-1">{post.excerpt}</p>}
-          <div className="flex gap-4 text-xs text-sage-light font-light mt-auto pt-3 border-t border-mist">
+          {large && <p className="text-sm text-body leading-relaxed font-light mb-4 flex-1">{post.excerpt}</p>}
+          <div className="flex gap-4 text-xs text-muted font-light mt-auto pt-3 border-t border-line">
             <span>{post.readTime}</span>
             <span>{post.date}</span>
           </div>

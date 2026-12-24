@@ -13,24 +13,24 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="grid grid-cols-1 md:grid-cols-2 min-h-[480px]">
-        <div className="flex flex-col justify-center px-8 md:px-12 py-16 bg-cream order-2 md:order-1">
-          <p className="text-xs tracking-widest uppercase text-earth font-medium mb-4">Fitness &amp; Wellness Journal</p>
-          <h1 className="font-serif text-5xl md:text-6xl text-bark leading-tight font-normal mb-6">
-            Move well.<br />Eat well.<br /><em className="text-sage">Live rooted.</em>
+        <div className="flex flex-col justify-center px-8 md:px-12 py-16 bg-paper order-2 md:order-1">
+          <p className="text-xs tracking-widest uppercase text-clay font-medium mb-4">Fitness &amp; Wellness Journal</p>
+          <h1 className="font-serif text-5xl md:text-6xl text-forest leading-tight font-normal mb-6">
+            Move well.<br />Eat well.<br /><em className="text-moss">Live rooted.</em>
           </h1>
-          <p className="text-base text-[#6A5A4A] leading-relaxed font-light max-w-sm mb-8">
+          <p className="text-base text-body leading-relaxed font-light max-w-sm mb-8">
             A calm corner of the internet for those who believe wellness is a lifelong practice — not a quick fix.
           </p>
           <div className="flex gap-4 items-center flex-wrap">
-            <Link href="/blog" className="bg-sage text-white px-8 py-3 rounded-full text-xs tracking-widest uppercase hover:bg-sage-light transition-colors no-underline">
+            <Link href="/blog" className="bg-moss text-white px-8 py-3 rounded-full text-xs tracking-widest uppercase hover:bg-muted transition-colors no-underline">
               Explore articles
             </Link>
-            <Link href="/about" className="text-earth text-sm underline underline-offset-4 hover:text-bark transition-colors">
+            <Link href="/about" className="text-clay text-sm underline underline-offset-4 hover:text-forest transition-colors">
               Our philosophy →
             </Link>
           </div>
         </div>
-        <div className="order-1 md:order-2 bg-sage-pale flex items-center justify-center min-h-[240px]">
+        <div className="order-1 md:order-2 bg-sage-soft flex items-center justify-center min-h-[240px]">
           <svg width="340" height="400" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
             <rect width="400" height="480" fill="#EEF2EB"/>
             <ellipse cx="200" cy="520" rx="300" ry="160" fill="#D4DDD0"/>
@@ -58,8 +58,8 @@ export default function Home() {
       {/* FEATURED */}
       <section className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex justify-between items-baseline mb-8">
-          <h2 className="font-serif text-3xl text-bark font-normal">Featured reads</h2>
-          <Link href="/blog" className="text-xs tracking-widest uppercase text-sage hover:text-earth no-underline transition-colors">
+          <h2 className="font-serif text-3xl text-forest font-normal">Featured reads</h2>
+          <Link href="/blog" className="text-xs tracking-widest uppercase text-moss hover:text-clay no-underline transition-colors">
             View all →
           </Link>
         </div>
