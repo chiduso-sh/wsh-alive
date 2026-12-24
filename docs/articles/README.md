@@ -22,3 +22,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0016 | [Redesign Subscribe, its sent state, and the confirm and unsubscribe pages](0016-redesign-subscribe.md) | [#27](https://github.com/chiduso-sh/wsh-alive/pull/27) |
 | 0017 | [Redesign Contact page: email panel, Copy address, Ask card](0017-redesign-contact.md) | [#28](https://github.com/chiduso-sh/wsh-alive/pull/28) |
 | 0018 | [Redesign Privacy page: summary, contents, warning callout](0018-redesign-privacy.md) | [#29](https://github.com/chiduso-sh/wsh-alive/pull/29) |
+| 0019 | [Redesign the 404 page](0019-redesign-not-found.md) | [#30](https://github.com/chiduso-sh/wsh-alive/pull/30) |
