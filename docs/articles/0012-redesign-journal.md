@@ -16,7 +16,7 @@
 
 ## Decisions and why
 
-- **Chips are links, not an in-page filter.** Each pillar already has its own static page, so a chip just goes there. That needs no client JavaScript, the URL is shareable, and the back button works. The pillar pages (next PR) reuse the same chips with their own chip marked current.
+- **Chips are links, not an in-page filter.** Each pillar already has its own static page, so a chip just goes there. That needs no client JavaScript, the URL is shareable, and the back button works. On a pillar page the chip row isn't repeated; the mockup gives those pages their own "Other pillars" row.
 - **One card component, four layouts.** `ArticleCard` gains a `feature` layout for the latest article. The cards on Home, the journal and the pillar pages share one source, so a style fix lands everywhere at once. In React terms, it's one component with a `variant` prop rather than four look-alike components.
 - **The count is spelled out.** "Five articles" reads better than "5 articles" in an editorial line. Numbers past twelve fall back to digits.
 
@@ -31,5 +31,5 @@
 
 ## Not in this PR
 
-- The pillar pages, which reuse these chips: next PR.
+- The pillar pages: next PR.
 - Pagination. With five posts it isn't needed yet.
