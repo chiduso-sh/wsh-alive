@@ -19,3 +19,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0013 | [Redesign pillar pages: forest hero, grid and empty state](0013-redesign-pillars.md) | [#24](https://github.com/chiduso-sh/wsh-alive/pull/24) |
 | 0014 | [Redesign article page: header, contents, research parts and Ask](0014-redesign-article.md) | [#25](https://github.com/chiduso-sh/wsh-alive/pull/25) |
 | 0015 | [Redesign About page: philosophy, beliefs, editorial test](0015-redesign-about.md) | [#26](https://github.com/chiduso-sh/wsh-alive/pull/26) |
+| 0016 | [Redesign Subscribe, its sent state, and the confirm and unsubscribe pages](0016-redesign-subscribe.md) | [#27](https://github.com/chiduso-sh/wsh-alive/pull/27) |

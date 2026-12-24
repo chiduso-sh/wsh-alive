@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import NoticeCard, { primaryButton } from "@/components/NoticeCard";
+import StatePage from "@/components/StatePage";
+import { ButtonLink, buttonClass } from "@/components/ui";
 import { verifyToken } from "@/lib/newsletter/token";
 
 export const metadata: Metadata = { title: "Confirm subscription", robots: { index: false } };
 
 type Props = { searchParams: Promise<{ token?: string; status?: string }> };
+
+const EYEBROW = "Weekly wellness letter";
 
 // The emailed link opens this page instead of confirming directly: mail
 // scanners pre-fetch links, and a GET that subscribes people would let them
@@ -15,40 +17,56 @@ export default async function ConfirmPage({ searchParams }: Props) {
 
   if (status === "done") {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="You're subscribed 🌿">
-        <p>Welcome aboard. A welcome email is on its way, and the first letter lands on Sunday.</p>
-        <Link href="/blog" className={`${primaryButton} no-underline`}>Read the journal</Link>
-      </NoticeCard>
+      <StatePage
+        icon="check" eyebrow="Subscribed" title="You're" italicTail="in."
+        actions={
+          <>
+            <ButtonLink href="/blog" variant="forest" arrow stack>Start reading</ButtonLink>
+            <ButtonLink href="/about" variant="outline-forest" stack>Our philosophy</ButtonLink>
+          </>
+        }
+      >
+        <p>Welcome to the weekly wellness letter. Your first one arrives this Sunday.</p>
+      </StatePage>
     );
   }
 
   if (status === "error") {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="Something went wrong">
+      <StatePage
+        icon="warning" eyebrow={EYEBROW} title="Something went" italicTail="wrong."
+        actions={<ButtonLink href="/blog" variant="forest" stack>Back to the journal</ButtonLink>}
+      >
         <p>We couldn&apos;t confirm your subscription just now. Please try the link from your email again in a few minutes.</p>
-      </NoticeCard>
+      </StatePage>
     );
   }
 
   const subscriber = verifyToken(token, "confirm");
   if (!subscriber || !token) {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="This link has expired">
+      <StatePage
+        icon="warning" eyebrow={EYEBROW} title="This link has" italicTail="expired."
+        actions={<ButtonLink href="/subscribe" variant="forest" stack>Sign up again</ButtonLink>}
+      >
         <p>Confirmation links last 48 hours. Sign up again and we&apos;ll send a fresh one.</p>
-        <Link href="/subscribe" className={`${primaryButton} no-underline`}>Sign up again</Link>
-      </NoticeCard>
+      </StatePage>
     );
   }
 
   return (
-    <NoticeCard eyebrow="Weekly wellness letter" title="Confirm your subscription">
+    <StatePage
+      icon="mail" eyebrow={EYEBROW} title="Confirm your" italicTail="subscription."
+      actions={
+        <form method="POST" action="/api/subscribe/confirm" className="max-md:w-full">
+          <input type="hidden" name="token" value={token} />
+          <button type="submit" className={buttonClass("forest", "lg", "max-md:w-full")}>Yes, subscribe me</button>
+        </form>
+      }
+    >
       <p>
-        Subscribe <strong className="font-medium">{subscriber.email}</strong> to one thoughtful email a week?
+        Subscribe <strong className="font-semibold text-forest">{subscriber.email}</strong> to one thoughtful email a week?
       </p>
-      <form method="POST" action="/api/subscribe/confirm">
-        <input type="hidden" name="token" value={token} />
-        <button type="submit" className={primaryButton}>Yes, subscribe me</button>
-      </form>
-    </NoticeCard>
+    </StatePage>
   );
 }

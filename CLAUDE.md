@@ -42,7 +42,7 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - Server components by default. Add `"use client"` only for interactivity (state, effects, event handlers).
 - Use Tailwind utilities and the theme tokens. Don't hard-code hex in components (email templates are the exception, since mail clients ignore stylesheets).
 - Tokens live in the `@theme` block of `app/globals.css` (spec: `docs/design/WSH-Alive-design-handoff.md`, mockups in `docs/design/reference/`). Main ones: forest `#1C2A22`, moss `#2E4A3A`, paper `#F4F0E8`, sage-soft `#DDE4D3`, sprout `#D4E08A` (accent, on dark only), clay `#9A4F2C` (on light only), body `#4A564F`, muted `#5B6660`, line `#CFC8BA`. Fonts: Fraunces (serif), Inter (sans). Layout classes `.wrap`, `.sec`, `.g2/.g3/.g4`; breakpoints md 768, lg 1024, xl 1600. Tone: calm, editorial. No emoji in the UI.
-- The header's tone comes from the route (`DARK_ROUTES` in `components/SiteHeader.tsx`); a page whose first band is forest must be listed there.
+- The header's tone comes from the route (`DARK_ROUTES` in `components/SiteHeader.tsx`); a page whose first band is forest must be listed there. A client state that changes the first band (the /subscribe "Check your inbox" state) overrides it with `setHeaderTone` from `lib/header-tone.ts`.
 - Validate untrusted input server-side and share validators with the client where possible (`lib/newsletter/validate.ts`).
 
 ## Backlog

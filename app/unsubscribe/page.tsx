@@ -1,49 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import NoticeCard, { primaryButton } from "@/components/NoticeCard";
+import StatePage from "@/components/StatePage";
+import { ButtonLink, buttonClass } from "@/components/ui";
 import { verifyToken } from "@/lib/newsletter/token";
 
 export const metadata: Metadata = { title: "Unsubscribe", robots: { index: false } };
 
 type Props = { searchParams: Promise<{ token?: string; status?: string }> };
 
+const EYEBROW = "Weekly wellness letter";
+
 export default async function UnsubscribePage({ searchParams }: Props) {
   const { token, status } = await searchParams;
 
   if (status === "done") {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="You're unsubscribed">
+      <StatePage
+        icon="check" eyebrow={EYEBROW} title="You're" italicTail="unsubscribed."
+        actions={
+          <>
+            <ButtonLink href="/subscribe" variant="forest" stack>Subscribe again</ButtonLink>
+            <ButtonLink href="/blog" variant="outline-forest" stack>Back to the journal</ButtonLink>
+          </>
+        }
+      >
         <p>You won&apos;t get any more letters from us. Changed your mind? You can rejoin any time.</p>
-        <Link href="/subscribe" className={`${primaryButton} no-underline`}>Subscribe again</Link>
-      </NoticeCard>
+      </StatePage>
     );
   }
 
   if (status === "error") {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="Something went wrong">
+      <StatePage
+        icon="warning" eyebrow={EYEBROW} title="Something went" italicTail="wrong."
+        actions={<ButtonLink href="/blog" variant="forest" stack>Back to the journal</ButtonLink>}
+      >
         <p>We couldn&apos;t unsubscribe you just now. Please try the link again in a few minutes.</p>
-      </NoticeCard>
+      </StatePage>
     );
   }
 
   const subscriber = verifyToken(token, "unsubscribe");
   if (!subscriber || !token) {
     return (
-      <NoticeCard eyebrow="Weekly wellness letter" title="Invalid unsubscribe link">
+      <StatePage
+        icon="warning" eyebrow={EYEBROW} title="Invalid unsubscribe" italicTail="link."
+        actions={<ButtonLink href="/blog" variant="forest" stack>Back to the journal</ButtonLink>}
+      >
         <p>This link isn&apos;t valid. Use the unsubscribe link at the bottom of any WSH Alive email.</p>
-      </NoticeCard>
+      </StatePage>
     );
   }
 
   return (
-    <NoticeCard eyebrow="Weekly wellness letter" title="Unsubscribe?">
+    <StatePage
+      icon="mail" eyebrow={EYEBROW} title="Unsubscribe?"
+      actions={
+        <form method="POST" action={`/api/unsubscribe?token=${encodeURIComponent(token)}`} className="max-md:w-full">
+          <button type="submit" className={buttonClass("forest", "lg", "max-md:w-full")}>Unsubscribe</button>
+        </form>
+      }
+    >
       <p>
-        Stop sending the weekly letter to <strong className="font-medium">{subscriber.email}</strong>?
+        Stop sending the weekly letter to <strong className="font-semibold text-forest">{subscriber.email}</strong>?
       </p>
-      <form method="POST" action={`/api/unsubscribe?token=${encodeURIComponent(token)}`}>
-        <button type="submit" className={primaryButton}>Unsubscribe</button>
-      </form>
-    </NoticeCard>
+    </StatePage>
   );
 }

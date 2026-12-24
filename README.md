@@ -91,7 +91,7 @@ app/
   api/subscribe/           newsletter signup, confirm
   api/unsubscribe/         one-click unsubscribe
   sitemap.ts robots.ts
-components/                SiteHeader, SiteFooter, ui primitives, Icon, CategoryArt, ArticleCard, PillarCard, NewsletterPanel, SubscribeForm, AssistantChat
+components/                SiteHeader, SiteFooter, ui primitives, Icon, CategoryArt, ArticleCard, PillarCard, NewsletterPanel, SubscribeForm, SubscribeFlow, StatePage, AssistantChat
 lib/
   posts.ts                 reads and validates content/posts
   categories.ts            the single list of categories (pillars)
