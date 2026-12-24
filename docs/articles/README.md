@@ -16,3 +16,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0010 | [Redesign foundation: tokens, type, header, footer and menu](0010-redesign-foundation.md) | [#21](https://github.com/chiduso-sh/wsh-alive/pull/21) |
 | 0011 | [Redesign home: hero, pillars, featured reads, quote and newsletter](0011-redesign-home.md) | [#22](https://github.com/chiduso-sh/wsh-alive/pull/22) |
 | 0012 | [Redesign journal: pillar chips, latest article and grid](0012-redesign-journal.md) | [#23](https://github.com/chiduso-sh/wsh-alive/pull/23) |
+| 0013 | [Redesign pillar pages: forest hero, grid and empty state](0013-redesign-pillars.md) | [#24](https://github.com/chiduso-sh/wsh-alive/pull/24) |
