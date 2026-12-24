@@ -24,7 +24,7 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 
 ## Architecture
 - **Posts:** `content/posts/*.md`, read by `lib/posts.ts` (server-only, fs + gray-matter). Slugs must match `^[a-z0-9]+(-[a-z0-9]+)*$`; frontmatter is validated with zod and a bad post fails the build. `/blog/[slug]` and `/[category]` are static with `dynamicParams = false`.
-- **Categories:** `lib/categories.ts` is the single list (slugs, labels, emoji, Tailwind classes). Everything else imports from it, including the assistant's tool schema via `lib/assistant/catalog.ts`.
+- **Categories:** `lib/categories.ts` is the single list (slugs, labels, line-icon names). Everything else imports from it, including the assistant's tool schema via `lib/assistant/catalog.ts`.
 - **Assistant:** `app/api/chat/route.ts` streams from Gemini via Vercel AI SDK v7 (`ai`, `@ai-sdk/google`, `@ai-sdk/react`). Tools live in `lib/assistant/tools.ts`: `get_posts`, `navigate_to`, `subscribe_user` (needs the visitor's approval in the chat). The client is `components/AssistantChat.tsx`; history is kept in `sessionStorage` only.
 - **Newsletter:** `lib/newsletter/`. Double opt-in with stateless HMAC-signed tokens (`token.ts`, needs `NEWSLETTER_SECRET`), so there is no database. Contacts live in Resend. Routes: `/api/subscribe`, `/api/subscribe/confirm`, `/api/unsubscribe` (one-click, `List-Unsubscribe` headers).
 - **Site origin:** `lib/site.ts` `siteUrl()` (`SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then `http://localhost:3000`) is used by email links, the sitemap and robots.txt. Never derive it from the request's Host header.
@@ -34,14 +34,15 @@ To check UI changes in the browser preview: `npm run build`, then start the `wsh
 - **Gemini:** the default model is `gemini-flash-lite-latest`. Flash took 6 to 10 s per step and hit the free-tier quota. `thinkingLevel: "minimal"` returns a 400. The free tier may use prompts for training, which `/privacy` discloses.
 - **Resend demo mode:** with no verified domain, mail comes from `onboarding@resend.dev` and only reaches the Resend account owner's address. A real subscribe test emails the owner.
 - **Logging:** log failure reasons only, never names, emails or chat content. The chat route's `logError` exists because the SDK's default logging prints the request body.
-- **CSS:** fonts are self-hosted via `next/font/google` in `app/layout.tsx`, exposed as `--font-playfair` / `--font-jost` and referenced in `app/globals.css`; there is no Google Fonts `@import`. `.prose` styles are hand-written because `@tailwindcss/typography` broke the build.
+- **CSS:** fonts are self-hosted via `next/font/google` in `app/layout.tsx`, exposed as `--font-fraunces` / `--font-inter` and referenced in `app/globals.css`; there is no Google Fonts `@import`. `.prose` styles are hand-written because `@tailwindcss/typography` broke the build.
 - **MDX:** `next-mdx-remote` must be v6 or later; v5 fails Vercel's security check.
 - **Env vars:** never print their values. All are server-only; never add `NEXT_PUBLIC_`.
 
 ## Conventions
 - Server components by default. Add `"use client"` only for interactivity (state, effects, event handlers).
 - Use Tailwind utilities and the theme tokens. Don't hard-code hex in components (email templates are the exception, since mail clients ignore stylesheets).
-- Tokens: sage `#6B7F5E`, sage-light `#8FA07F`, sage-pale `#EEF2EB`, earth `#A07850`, earth-light `#C4A882`, cream `#F9F6F0`, bark `#3D2E1E`, mist `#D4DDD0`, warm-white `#FDFAF5`. Fonts: Playfair Display (serif), Jost (sans). Tone: calm, earthy.
+- Tokens live in the `@theme` block of `app/globals.css` (spec: `docs/design/WSH-Alive-design-handoff.md`, mockups in `docs/design/reference/`). Main ones: forest `#1C2A22`, moss `#2E4A3A`, paper `#F4F0E8`, sage-soft `#DDE4D3`, sprout `#D4E08A` (accent, on dark only), clay `#9A4F2C` (on light only), body `#4A564F`, muted `#5B6660`, line `#CFC8BA`. Fonts: Fraunces (serif), Inter (sans). Layout classes `.wrap`, `.sec`, `.g2/.g3/.g4`; breakpoints md 768, lg 1024, xl 1600. Tone: calm, editorial. No emoji in the UI.
+- The header's tone comes from the route (`DARK_ROUTES` in `components/SiteHeader.tsx`); a page whose first band is forest must be listed there.
 - Validate untrusted input server-side and share validators with the client where possible (`lib/newsletter/validate.ts`).
 
 ## Backlog
