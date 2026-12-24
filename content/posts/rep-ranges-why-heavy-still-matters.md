@@ -4,6 +4,7 @@ excerpt: "Light weights and high reps grow muscle just fine — so why bother go
 category: workouts
 date: "2026-12-22"
 readTime: "7 min read"
+pullQuote: "The muscle is only part of what you're training. Tendons and bone keep a different scorecard."
 ---
 
 ## The comforting half-truth

@@ -4,6 +4,7 @@ excerpt: "Your recovery happens while you sleep. These five foods make sure your
 category: nutrition
 date: "2026-04-18"
 readTime: "5 min read"
+art: plate
 ---
 
 ## Recovery starts in the kitchen

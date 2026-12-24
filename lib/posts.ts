@@ -2,7 +2,8 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { z } from "zod";
-import { CATEGORY_SLUGS } from "@/lib/categories";
+import { CATEGORY_SLUGS, type Category } from "@/lib/categories";
+import { ART_NAMES } from "@/lib/art";
 
 const postsDir = path.join(process.cwd(), "content/posts");
 
@@ -22,6 +23,11 @@ const frontmatter = z.object({
   ),
   readTime: z.string().min(1),
   coverImage: z.string().optional(),
+  // Cover illustration when there's no image (components/CategoryArt.tsx);
+  // defaults to the category's own art.
+  art: z.enum(ART_NAMES).optional(),
+  // A line the homepage can set as its pull quote.
+  pullQuote: z.string().min(1).optional(),
 });
 
 export type PostMeta = z.infer<typeof frontmatter> & { slug: string };
@@ -60,4 +66,11 @@ export function getPostBySlug(slug: string, dir = postsDir) {
   if (!isValidSlug(slug)) return null;
   const file = [".mdx", ".md"].map(ext => slug + ext).find(f => fs.existsSync(path.join(dir, f)));
   return file ? readPost(file, dir) : null;
+}
+
+// Post count per category, zeros included (the pillar cards need them).
+export function categoryCounts(dir = postsDir): Record<Category, number> {
+  const counts = Object.fromEntries(CATEGORY_SLUGS.map(c => [c, 0])) as Record<Category, number>;
+  for (const post of getAllPosts(undefined, dir)) counts[post.category]++;
+  return counts;
 }
