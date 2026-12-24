@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { Wordmark, buttonClass } from "@/components/ui";
 import { CATEGORIES, CATEGORY_SLUGS } from "@/lib/categories";
+import { useHeaderTone } from "@/lib/header-tone";
 
 export const NAV_LINKS: [string, string][] = [
   ["Journal", "/blog"],
@@ -21,7 +22,8 @@ function isCurrent(pathname: string, href: string) {
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const dark = DARK_ROUTES.has(pathname);
+  const toneOverride = useHeaderTone();
+  const dark = toneOverride ? toneOverride === "dark" : DARK_ROUTES.has(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
