@@ -9,6 +9,7 @@ import {
   lastAssistantMessageIsCompleteWithToolCalls,
 } from "ai";
 import { isNavPath, type PostSummary } from "@/lib/assistant/catalog";
+import { OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/assistant/open-chat";
 import type { AssistantMessage } from "@/lib/assistant/tools";
 
 const STORAGE_KEY = "wsh-alive-assistant-v1";
@@ -116,6 +117,18 @@ export default function AssistantChat() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open, busy, failure]);
+
+  // Other components (the article's "Ask about this") open the panel with an
+  // optional draft message; see lib/assistant/open-chat.ts.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const draft = (e as CustomEvent<OpenChatDetail>).detail?.draft;
+      if (draft) setInput(draft);
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
