@@ -5,7 +5,7 @@ import { MAX_NAME_LENGTH, validateSubscriber } from "@/lib/newsletter/validate";
 type Status = "idle" | "loading" | "pending" | "error";
 
 const inputClass =
-  "px-5 py-3 rounded-full border border-mist bg-white text-sm text-bark placeholder:text-sage-light outline-none focus:border-sage transition-colors";
+  "px-5 py-3 rounded-full border border-line bg-card text-sm text-forest placeholder:text-muted outline-none focus:border-moss transition-colors";
 
 export default function NewsletterForm() {
   const [name, setName] = useState("");
@@ -40,13 +40,13 @@ export default function NewsletterForm() {
   }
 
   return (
-    <section className="mx-4 md:mx-10 mb-12 bg-sage-pale rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center gap-8">
+    <section className="mx-4 md:mx-10 mb-12 bg-sage-soft rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center gap-8">
       <div className="flex-1">
-        <p className="text-xs tracking-widest uppercase text-sage font-medium mb-3">Weekly wellness letter</p>
-        <h2 className="font-serif text-3xl text-bark font-normal leading-snug mb-3">
+        <p className="text-xs tracking-widest uppercase text-moss font-medium mb-3">Weekly wellness letter</p>
+        <h2 className="font-serif text-3xl text-forest font-normal leading-snug mb-3">
           Grounded in your inbox,<br />every Sunday.
         </h2>
-        <p className="text-sm text-bark/80 font-light leading-relaxed">
+        <p className="text-sm text-forest/80 font-light leading-relaxed">
           No noise, no fads. Just one thoughtful email a week — a workout tip, a seasonal recipe, and something good to carry into your week.
         </p>
       </div>
@@ -54,8 +54,8 @@ export default function NewsletterForm() {
       {status === "pending" ? (
         <div className="flex-shrink-0 w-full md:w-72 text-center" role="status">
           <div className="text-4xl mb-3" aria-hidden>📬</div>
-          <p className="font-serif text-xl text-bark">Check your inbox</p>
-          <p className="text-sm text-bark/70 font-light mt-1">{message}</p>
+          <p className="font-serif text-xl text-forest">Check your inbox</p>
+          <p className="text-sm text-forest/70 font-light mt-1">{message}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3 flex-shrink-0 w-full md:w-72">
@@ -73,12 +73,12 @@ export default function NewsletterForm() {
             tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0"
           />
           <button type="submit" disabled={status === "loading"}
-            className="bg-earth text-white py-3 rounded-full text-xs tracking-widest uppercase font-medium hover:bg-earth-light transition-colors disabled:opacity-60"
+            className="bg-clay text-white py-3 rounded-full text-xs tracking-widest uppercase font-medium hover:bg-clay transition-colors disabled:opacity-60"
           >
             {status === "loading" ? "Sending…" : "Join the community"}
           </button>
           {status === "error" && <p className="text-xs text-red-600 text-center" role="alert">{message}</p>}
-          <p className="text-[11px] text-bark/60 text-center font-light">We&apos;ll email you a link to confirm. Unsubscribe any time.</p>
+          <p className="text-[11px] text-forest/60 text-center font-light">We&apos;ll email you a link to confirm. Unsubscribe any time.</p>
         </form>
       )}
     </section>

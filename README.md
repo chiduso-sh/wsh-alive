@@ -81,10 +81,10 @@ app/
   api/subscribe/           newsletter signup, confirm
   api/unsubscribe/         one-click unsubscribe
   sitemap.ts robots.ts
-components/                Navbar, Footer, PostCard, CategoryBar, NewsletterForm, AssistantChat
+components/                SiteHeader, SiteFooter, ui primitives, Icon, NewsletterForm, AssistantChat
 lib/
   posts.ts                 reads and validates content/posts
-  categories.ts            the single list of categories and their styles
+  categories.ts            the single list of categories (pillars)
   assistant/               system prompt, tool definitions, shared catalog
   newsletter/              validation, signed tokens, Resend calls, email templates
   rate-limit.ts            per-IP and per-address limits (Upstash Redis, memory fallback)

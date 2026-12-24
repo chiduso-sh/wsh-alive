@@ -35,19 +35,19 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <article className="max-w-2xl mx-auto px-6 py-12">
-      <Link href="/blog" className="text-xs tracking-widest uppercase text-sage-light hover:text-sage no-underline transition-colors mb-8 inline-block">
+      <Link href="/blog" className="text-xs tracking-widest uppercase text-muted hover:text-moss no-underline transition-colors mb-8 inline-block">
         ← Back to journal
       </Link>
 
       <header className="mb-10">
-        <span className={`text-xs tracking-widest uppercase font-medium px-3 py-1 rounded-full ${CATEGORIES[meta.category].tagPill}`}>
+        <span className={`text-xs tracking-widest uppercase font-medium px-3 py-1 rounded-full bg-sage-soft text-moss`}>
           {CATEGORIES[meta.category].label}
         </span>
-        <h1 className="font-serif text-4xl md:text-5xl text-bark leading-tight font-normal mt-4 mb-4">
+        <h1 className="font-serif text-4xl md:text-5xl text-forest leading-tight font-normal mt-4 mb-4">
           {meta.title}
         </h1>
-        <p className="text-base text-[#6A5A4A] font-light leading-relaxed mb-4">{meta.excerpt}</p>
-        <div className="flex gap-4 text-sm text-sage-light font-light border-t border-mist pt-4">
+        <p className="text-base text-body font-light leading-relaxed mb-4">{meta.excerpt}</p>
+        <div className="flex gap-4 text-sm text-muted font-light border-t border-line pt-4">
           <span>{meta.date}</span>
           <span>·</span>
           <span>{meta.readTime}</span>
