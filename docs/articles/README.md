@@ -14,3 +14,4 @@ One short explainer per pull request, in order. Read these instead of the diff.
 | 0008 | [A workouts post on rep ranges, grounded in PubMed](0008-rep-ranges-post.md) | [#19](https://github.com/chiduso-sh/wsh-alive/pull/19) |
 | 0009 | [A nutrition post debunking the anabolic-window myth](0009-anabolic-window-post.md) | [#20](https://github.com/chiduso-sh/wsh-alive/pull/20) |
 | 0010 | [Redesign foundation: tokens, type, header, footer and menu](0010-redesign-foundation.md) | [#21](https://github.com/chiduso-sh/wsh-alive/pull/21) |
+| 0011 | [Redesign home: hero, pillars, featured reads, quote and newsletter](0011-redesign-home.md) | [#22](https://github.com/chiduso-sh/wsh-alive/pull/22) |
